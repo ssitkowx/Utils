@@ -7,7 +7,7 @@ from conan.tools.cmake import CMake, cmake_layout
 
 class Conan(ConanFile):
     name            = "utils"
-    version         = "1.4"
+    version         = "1.5"
     user            = "ssitkowx"
     channel         = "stable"
     license         = "freeware"
