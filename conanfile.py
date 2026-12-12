@@ -1,7 +1,7 @@
 import os
 
 from conan             import ConanFile
-from conanPackages     import conanPackages
+#from conanPackages     import conanPackages
 from conan.tools.files import copy, load
 from conan.tools.cmake import CMake, cmake_layout
 
@@ -20,19 +20,20 @@ class Conan(ConanFile):
     generators      = "CMakeDeps", "CMakeToolchain"
     author          = "sylsit"
     exports         = "*"
-    requires        = ["gtest/cci.20210126"]
+    requires        = ["gtest/1.18.0"]
     downloadPath    = "/home/sylwester/.conan2/download"
     repoPath        = downloadPath + '/repos'
     packagePath     = downloadPath + '/packages'
     packages        = []
 
     def layout (self):
-        projectPath = os.getcwd ().replace ('/Conan','')
+        projectPath = self.recipe_folder
         cmake_layout (self, src_folder = projectPath, build_folder = projectPath + '/Build')
+        self.cpp.source.includedirs = ["Project"]
 
-    def source (self):
-        cmake_file = load (self, "CMakeLists.txt")
-        conanPackages.install (self, self.downloadPath, self.repoPath, self.repoUrl, self.packages)
+    #def source (self):
+    #    cmake_file = load (self, "CMakeLists.txt")
+        #conanPackages.install (self, self.downloadPath, self.repoPath, self.repoUrl, self.packages)
 
     def build (self):
         if self.settings.os == 'Linux' and self.settings.compiler == 'gcc':
@@ -54,6 +55,9 @@ class Conan(ConanFile):
         copy (self, '*.hpp', src = os.path.join (self.source_folder, "Project"), dst = os.path.join (self.package_folder, "include"), keep_path = False)
         copy (self, '*.hxx', src = os.path.join (self.source_folder, "Project"), dst = os.path.join (self.package_folder, "include"), keep_path = False)
         copy (self, '*.a'  , src = self.build_folder                           , dst = os.path.join (self.package_folder, "lib")    , keep_path = False)
+
+    def package_info (self):
+        self.cpp_info.libs = ["utils"]
 
     def export_sources (self):
         receipePath = os.path.join (self.recipe_folder, "..")
