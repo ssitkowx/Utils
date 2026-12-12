@@ -4,6 +4,8 @@ from conan             import ConanFile
 #from conanPackages     import conanPackages
 from conan.tools.files import copy, load
 from conan.tools.cmake import CMake, cmake_layout
+from conan.tools.scm   import Git
+from conan.tools.cmake import CMakeToolchain, CMakeDeps
 
 class Conan(ConanFile):
     name            = "utils"
@@ -21,19 +23,23 @@ class Conan(ConanFile):
     author          = "sylsit"
     exports         = "*"
     requires        = ["gtest/1.18.0"]
-    downloadPath    = "/home/sylwester/.conan2/download"
-    repoPath        = downloadPath + '/repos'
-    packagePath     = downloadPath + '/packages'
-    packages        = []
+    #downloadPath    = "/home/sylwester/.conan2/download"
+    #repoPath        = downloadPath + '/repos'
+    #packagePath     = downloadPath + '/packages'
+    #packages        = []
 
     def layout (self):
         projectPath = self.recipe_folder
         cmake_layout (self, src_folder = projectPath, build_folder = projectPath + '/Build')
         self.cpp.source.includedirs = ["Project"]
 
-    #def source (self):
-    #    cmake_file = load (self, "CMakeLists.txt")
+    def source (self):
+        #cmake_file = load (self, "CMakeLists.txt")
         #conanPackages.install (self, self.downloadPath, self.repoPath, self.repoUrl, self.packages)
+        git = Git (self)
+        git.clone    (url = self.url, target = self.name)
+        git.folder = self.name
+        git.checkout (commit = 'tags/' + self.version)
 
     def build (self):
         if self.settings.os == 'Linux' and self.settings.compiler == 'gcc':
@@ -44,12 +50,15 @@ class Conan(ConanFile):
             raise Exception ('Unsupported platform or compiler')
 
     def package (self):
-        packagePath = self.packagePath + '/' + self.name
+        cmake = CMake(self)
+        cmake.install()
+        #packagePath = self.packagePath + '/' + self.name
+        print (f":::::::::::::::::: {os.getcwd()}")
 
-        copy (self, '*.h'  , src = os.path.join (self.source_folder, "Project"), dst = os.path.join (packagePath, "include")        , keep_path = False)
-        copy (self, '*.hpp', src = os.path.join (self.source_folder, "Project"), dst = os.path.join (packagePath, "include")        , keep_path = False)
-        copy (self, '*.hxx', src = os.path.join (self.source_folder, "Project"), dst = os.path.join (packagePath, "include")        , keep_path = False)
-        copy (self, '*.a'  , src = self.build_folder                           , dst = os.path.join (packagePath, "lib")            , keep_path = False)
+        copy (self, '*.h'  , src = os.path.join (self.source_folder, "Project"), dst = os.path.join (self.package_folder, "include"), keep_path = False)
+        copy (self, '*.hpp', src = os.path.join (self.source_folder, "Project"), dst = os.path.join (self.package_folder, "include"), keep_path = False)
+        copy (self, '*.hxx', src = os.path.join (self.source_folder, "Project"), dst = os.path.join (self.package_folder, "include"), keep_path = False)
+        copy (self, '*.a'  , src = self.build_folder                           , dst = os.path.join (self.package_folder, "lib")    , keep_path = False)
 
         copy (self, '*.h'  , src = os.path.join (self.source_folder, "Project"), dst = os.path.join (self.package_folder, "include"), keep_path = False)
         copy (self, '*.hpp', src = os.path.join (self.source_folder, "Project"), dst = os.path.join (self.package_folder, "include"), keep_path = False)

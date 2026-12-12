@@ -30,6 +30,9 @@ ENDMACRO ()
 ENABLE_TESTING             ()
 FIND_PACKAGE               (GTest REQUIRED)
 
+SET_TARGET_PROPERTIES      (${Project} PROPERTIES PUBLIC_HEADER "Project/Utils.h")
+INSTALL                    (TARGETS ${Project})
+
 SOURCE_GROUP               (TREE                              ${ProjectIncludePath} PREFIX "" FILES ${ProjectFilesAndFolders})
 ADD_LIBRARY                (${LibraryName}                    ${ProjectFilesAndFolders})
 TARGET_INCLUDE_DIRECTORIES (${LibraryName} PUBLIC             ${ProjectIncludePath})
