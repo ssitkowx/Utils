@@ -19,10 +19,6 @@ class Conan(ConanFile):
     generators      = "CMakeDeps", "CMakeToolchain"
     author          = "sylsit"
     requires        = ["gtest/1.18.0"]
-    #downloadPath    = "/home/sylwester/.conan2/download"
-    #repoPath        = downloadPath + '/repos'
-    #packagePath     = downloadPath + '/packages'
-    #packages        = []
 
     def layout (self):
         cmake_layout (self)
