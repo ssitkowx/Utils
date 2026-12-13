@@ -8,8 +8,6 @@ from conan.tools.cmake import CMake, cmake_layout
 class Conan (ConanFile):
     name            = "utils"
     version         = "1.5"
-    user            = "ssitkowx"
-    channel         = "stable"
     license         = "freeware"
     repo_url         = "https://github.com/ssitkowx"
     url             = repo_url + '/' + name + '.git'
@@ -19,6 +17,7 @@ class Conan (ConanFile):
     default_options = { "shared": False         }
     generators      = "CMakeDeps", "CMakeToolchain"
     author          = "sylsit"
+    exports         = "conan_packages.py"
     packages        = []
     requires        = ["gtest/cci.20210126"] + packages
     download_path   = "/home/sylwester/.conan2/download"
@@ -51,10 +50,10 @@ class Conan (ConanFile):
     def export_sources (self):
         sourcePath = self.recipe_folder
 
-        copy (self, "CMakeLists.txt", sourcePath, self.export_sources_folder)
-        copy (self, "Tests/*.hpp"   , sourcePath, self.export_sources_folder)
-        copy (self, "Tests/*.hxx"   , sourcePath, self.export_sources_folder)
-        copy (self, "Tests/*.cxx"   , sourcePath, self.export_sources_folder)
-        copy (self, "Project/*.h"   , sourcePath, self.export_sources_folder)
-        copy (self, "Project/*.hpp" , sourcePath, self.export_sources_folder)
-        copy (self, "Project/*.cpp" , sourcePath, self.export_sources_folder)
+        copy (self, "CMakeLists.txt"   , sourcePath, self.export_sources_folder)
+        copy (self, "Tests/*.hpp"      , sourcePath, self.export_sources_folder)
+        copy (self, "Tests/*.hxx"      , sourcePath, self.export_sources_folder)
+        copy (self, "Tests/*.cxx"      , sourcePath, self.export_sources_folder)
+        copy (self, "Project/*.h"      , sourcePath, self.export_sources_folder)
+        copy (self, "Project/*.hpp"    , sourcePath, self.export_sources_folder)
+        copy (self, "Project/*.cpp"    , sourcePath, self.export_sources_folder)
