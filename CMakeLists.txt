@@ -34,12 +34,13 @@ SOURCE_GROUP               (TREE                              ${ProjectIncludePa
 ADD_LIBRARY                (${LibraryName}                    ${ProjectFilesAndFolders})
 TARGET_INCLUDE_DIRECTORIES (${LibraryName} PUBLIC             ${ProjectIncludePath})
 TARGET_COMPILE_FEATURES    (${LibraryName} PUBLIC cxx_std_17)
-SET_TARGET_PROPERTIES      (${LibraryName} PROPERTIES PUBLIC_HEADER "${ProjectIncludePath}/Utils.hpp")
-INSTALL                    (TARGETS ${LibraryName}
-                            ARCHIVE DESTINATION lib
-                            LIBRARY DESTINATION lib
-                            RUNTIME DESTINATION bin
-                            PUBLIC_HEADER DESTINATION include)
+#SET_TARGET_PROPERTIES      (${LibraryName} PROPERTIES PUBLIC_HEADER "${ProjectIncludePath}/Utils.hpp")
+INSTALL                    (TARGETS ${PROJECT})
+#INSTALL                    (TARGETS ${LibraryName}
+#                            ARCHIVE DESTINATION lib
+#                            LIBRARY DESTINATION lib
+#                            RUNTIME DESTINATION bin
+#                            PUBLIC_HEADER DESTINATION include)
 
 SOURCE_GROUP               (TREE                              ${TestIncludePath} PREFIX "" FILES ${TestFilesAndFolders})
 ADD_EXECUTABLE             (${TestsName}                      ${TestFilesAndFolders})
