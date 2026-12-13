@@ -41,7 +41,6 @@ ADD_LIBRARY                (${LibraryName}                    ${ProjectFilesAndF
 TARGET_INCLUDE_DIRECTORIES (${LibraryName} PUBLIC             ${ProjectIncludePath})
 TARGET_COMPILE_FEATURES    (${LibraryName} PUBLIC cxx_std_17)
 TARGET_LINK_LIBRARIES      (${LibraryName}                    ${PackageTargets})
-INSTALL                    (TARGETS ${LibraryName})
 
 SOURCE_GROUP               (TREE                              ${TestIncludePath} PREFIX "" FILES ${TestFilesAndFolders})
 ADD_EXECUTABLE             (${TestsName}                      ${TestFilesAndFolders})
