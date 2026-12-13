@@ -18,7 +18,8 @@ class Conan (ConanFile):
     exports         = 'conan_packages.py'
     packages        = []
     requires        = ['gtest/cci.20210126'] + packages
-    download_path   = '/home/sylwester/.conan2/download'
+    conan_home      = os.environ.get ('CONAN_HOME', os.path.expanduser ('~/.conan2'))
+    download_path   = os.path.join (conan_home, 'download')
 
     def layout (self):
         cmake_layout (self)
