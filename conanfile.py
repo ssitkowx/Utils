@@ -45,7 +45,7 @@ class Conan (ConanFile):
         copy (self, '*.a'  , src = self.build_folder                           , dst = os.path.join (self.package_folder, "lib")    , keep_path = False)
 
     def package_info (self):
-        self.cpp_info.libs = ["adc"]
+        self.cpp_info.libs = ["utils"]
 
     def export_sources (self):
         sourcePath = self.recipe_folder
