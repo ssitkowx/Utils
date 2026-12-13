@@ -27,6 +27,12 @@ MACRO (PARSE_SUBDIRECTORIES_PATHS search_directory paths)
     SET  (${paths} ${directoryPaths})
 ENDMACRO ()
 
+SET (PackageTargets "")
+FOREACH (PackageName IN LISTS PACKAGE_NAMES)
+    FIND_PACKAGE (${PackageName} REQUIRED)
+    LIST (APPEND PackageTargets ${PackageName}::${PackageName})
+ENDFOREACH ()
+
 ENABLE_TESTING             ()
 FIND_PACKAGE               (GTest REQUIRED)
 
@@ -34,11 +40,11 @@ SOURCE_GROUP               (TREE                              ${ProjectIncludePa
 ADD_LIBRARY                (${LibraryName}                    ${ProjectFilesAndFolders})
 TARGET_INCLUDE_DIRECTORIES (${LibraryName} PUBLIC             ${ProjectIncludePath})
 TARGET_COMPILE_FEATURES    (${LibraryName} PUBLIC cxx_std_17)
-TARGET_LINK_LIBRARIES      (${LibraryName}                    )
+TARGET_LINK_LIBRARIES      (${LibraryName}                    ${PackageTargets})
 INSTALL                    (TARGETS ${LibraryName})
 
 SOURCE_GROUP               (TREE                              ${TestIncludePath} PREFIX "" FILES ${TestFilesAndFolders})
 ADD_EXECUTABLE             (${TestsName}                      ${TestFilesAndFolders})
 TARGET_INCLUDE_DIRECTORIES (${TestsName}   PRIVATE            ${TestIncludePath})
-TARGET_LINK_LIBRARIES      (${TestsName}                      ${LibraryName} gtest::gtest)
+TARGET_LINK_LIBRARIES      (${TestsName}                      ${LibraryName} gtest::gtest ${PackageTargets})
 TARGET_COMPILE_FEATURES    (${TestsName}   PUBLIC cxx_std_17)
